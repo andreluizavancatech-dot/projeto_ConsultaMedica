@@ -1,0 +1,173 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --bg-body: #f4f7f6;
+    --bg-card: white;
+    --text-primary: #333;
+    --bg-input: white;
+    --border-color: #ccc;
+}
+
+body.dark-mode {
+    --bg-body: #121212;
+    --bg-card: #1e1e1e;
+    --text-primary: #f4f7f6;
+    --bg-input: #2d2d2d;
+    --border-color: #444;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+section, input, select, .dash-card, .appointment-card {
+    transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+.accessibility-bar {
+    background-color: #222;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.voice-controls { display: flex; gap: 10px; }
+.acc-btn { background-color: #444; color: white; border: none; padding: 6px 12px; cursor: pointer; font-size: 14px; border-radius: 4px; width: auto; }
+.acc-btn:hover { background-color: #555; }
+.acc-select { background: #444; color: white; padding: 6px; border-radius: 4px; font-size: 14px; border: none; }
+
+header {
+    background-color: #007bff;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.dashboard-section {
+    max-width: 1030px;
+    margin: 0 auto 20px auto;
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.dashboard-grid { display: flex; gap: 20px; margin-top: 15px; flex-wrap: wrap; }
+
+.dash-card {
+    flex: 1;
+    min-width: 200px;
+    background: var(--bg-body);
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+    border-top: 4px solid #28a745;
+}
+
+.dash-card p { font-size: 24px; font-weight: bold; margin-top: 5px; }
+
+.dashboard-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+main { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; padding: 0 20px; max-width: 1070px; margin: 0 auto; }
+
+section {
+    background: var(--bg-card);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+}
+
+h2 { margin-bottom: 20px; color: #007bff; }
+.form-group, .search-group { display: flex; flex-direction: column; margin-bottom: 15px; }
+.search-group input { border: 2px solid #007bff; border-radius: 4px; }
+label { margin-bottom: 5px; font-weight: bold; }
+
+input, select, button {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+button[type="submit"] { background-color: #28a745; color: white; border: none; cursor: pointer; width: 100%; font-weight: bold; }
+button[type="submit"]:hover { background-color: #218838; }
+
+.appointment-card {
+    background: var(--bg-body);
+    padding: 15px;
+    border-left: 5px solid #007bff;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.appointment-card.completed {
+    border-left-color: #28a745;
+    opacity: 0.85;
+}
+
+.card-info { flex: 1; }
+.appointment-card p { margin-bottom: 5px; }
+
+/* Status Badges */
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 8px;
+}
+.badge.pending { background-color: #ffc107; color: #333; }
+.badge.completed { background-color: #28a745; }
+
+.actions-group { display: flex; flex-direction: column; gap: 5px; }
+
+.report-btn { background-color: #17a2b8; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; width: 100%; }
+.report-btn:hover { background-color: #138496; }
+
+.export-btn { background-color: #28a745; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; width: 100%; }
+.export-btn:hover { background-color: #218838; }
+
+.complete-btn { background-color: #28a745; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.complete-btn:hover { background-color: #218838; }
+
+.delete-btn { background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.delete-btn:hover { background-color: #c82333; }
+
+.toast { position: fixed; top: 20px; right: 20px; padding: 15px 25px; color: white; border-radius: 4px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; }
+.toast.success { background-color: #28a745; }
+.toast.error { background-color: #dc3545; }
+.hidden { display: none; }
+
+@media print {
+    body * { display: none !important; }
+    #print-section, #print-section * { display: block !important; }
+    #print-section { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; color: black !important; background: white !important; }
+    table { width: 100%; border-collapse: collapse; margin-top: 25px; }
+    th, td { border: 1px solid #333; padding: 10px; text-align: left; }
+    th { background-color: #eee !important; }
+}

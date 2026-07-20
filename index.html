@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Consulta Médica Professional</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <div class="accessibility-bar">
+        <button id="toggle-theme" class="acc-btn">🌓 Modo Escuro</button>
+        <div class="voice-controls">
+            <button id="toggle-voice" class="acc-btn">🔊 Ouvir Página</button>
+            <select id="voice-gender" class="acc-select">
+                <option value="female">Voz Feminina</option>
+                <option value="male">Voz Masculina</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <header>
+        <h1 id="main-title">MedAgenda - Sistema de Consultas Pro</h1>
+    </header>
+
+    <section class="dashboard-section">
+        <h2>Painel Geral de Relatórios</h2>
+        <div class="dashboard-grid">
+            <div class="dash-card">
+                <h3>Total de Agendamentos</h3>
+                <p id="total-appointments">0</p>
+            </div>
+            <div class="dash-card">
+                <h3>Consultas Concluídas</h3>
+                <p id="completed-appointments">0</p>
+            </div>
+            <div class="dash-card">
+                <h3>Especialidade Mais Procurada</h3>
+                <p id="top-specialty">Nenhuma</p>
+            </div>
+        </div>
+        
+        <div class="dashboard-buttons">
+            <button id="print-general-report" class="report-btn">🖨️ Imprimir Relatório Geral</button>
+            <button id="export-csv" class="export-btn">📊 Exportar para Excel (CSV)</button>
+        </div>
+    </section>
+
+    <main>
+        <section class="form-section">
+            <h2>Agendar Nova Consulta</h2>
+            <form id="appointment-form">
+                <div class="form-group">
+                    <label for="patient-name">Nome do Paciente:</label>
+                    <input type="text" id="patient-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="patient-cpf">CPF do Paciente:</label>
+                    <input type="text" id="patient-cpf" placeholder="000.000.000-00" maxlength="14" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="patient-phone">Telefone de Contato:</label>
+                    <input type="tel" id="patient-phone" placeholder="(11) 99999-9999" maxlength="15" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="patient-email">E-mail do Paciente:</label>
+                    <input type="email" id="patient-email" placeholder="nome@exemplo.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="doctor-name">Nome do Médico:</label>
+                    <input type="text" id="doctor-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialty">Especialidade:</label>
+                    <select id="specialty" required>
+                        <option value="">Selecione...</option>
+                        <option value="Cardiologia">Cardiologia</option>
+                        <option value="Pediatria">Pediatria</option>
+                        <option value="Clínica Geral">Clínica Geral</option>
+                        <option value="Ortopedia">Ortopedia</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment-date">Data e Hora:</label>
+                    <input type="datetime-local" id="appointment-date" required>
+                </div>
+
+                <button type="submit">Agendar Consulta</button>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <h2>Consultas Agendadas</h2>
+            <div class="search-group">
+                <input type="text" id="search-input" placeholder="Buscar paciente por nome ou CPF...">
+            </div>
+            <div id="appointments-container"></div>
+        </section>
+    </main>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top"></div>
+        </div>
+    </div>
+    
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>
